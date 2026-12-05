@@ -189,7 +189,7 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 - [x] 4. 建立一次性下線任務 `trig_01DRwg1KLmU2WwJYs2u3Vkv9`（2027-05-08 09:17 台北）
 
 ### Phase 5：驗證
-- [ ] 5-1. Run now 試跑，確認四項檢查與報告格式
+- [x] 5-1. Run now 試跑（2026-12-05）：🟡，四項檢查皆有結果；漏洞 10（全為已知殘留）、production 4；`/health` 200；網域 185 天；`claude-haiku-4-5-20251001` 仍為 Active，替代模型 `claude-haiku-5-5`；無 PR
 - [ ] 5-2. 驗證 ruleset：確認無法直接 push 到 `master`
 - [ ] 5-3. 2026-12-15 首次正式排程報告確認
 
