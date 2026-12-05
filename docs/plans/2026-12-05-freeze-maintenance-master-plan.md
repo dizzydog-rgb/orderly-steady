@@ -191,7 +191,7 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 
 ### Phase 5：驗證
 - [x] 5-1. Run now 試跑（2026-12-05）：🟡，四項檢查皆有結果；漏洞 10（全為已知殘留）、production 4；`/health` 200；網域 185 天；`claude-haiku-4-5-20251001` 仍為 Active，替代模型 `claude-haiku-5-5`；無 PR
-- [ ] 5-2. 驗證 ruleset：確認無法直接 push 到 `master`
+- [x] 5-2. 驗證 ruleset：GitHub API `bypass_actors: []`、`current_user_can_bypass: never`，使用者於 UI 確認 bypass list is empty（2026-12-05）
 - [ ] 5-3. 2026-12-15 首次正式排程報告確認
 
 ### 下線（2027-05-08 之後）
@@ -207,9 +207,9 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 ## 7. 使用者決策紀錄（2026-12-05）
 1. 排程頻率：採 `CRON_TZ=Asia/Taipei 17 9 1,15 * *`。
 2. Railway auto-deploy：已開啟，且已開啟 **Wait for CI**。合併到 `master` 且 CI `Test & Build` 通過後即自動部署（含 `prisma migrate deploy`），使用者接受「merge = 上線」。
-3. 0-1、0-2：由 Claude 執行，子計畫如下（待確認後實作）：
-   - `docs/plans/2026-12-05-baseline-dependency-audit-fix.md`
-   - `docs/plans/2026-12-05-health-db-check.md`
+3. 0-1、0-2：由 Claude 執行，子計畫如下（已完成並封存）：
+   - `docs/plans/archive/2026-12-05-baseline-dependency-audit-fix.md`
+   - `docs/plans/archive/2026-12-05-health-db-check.md`
 4. Phase 1～4（環境、排程任務）：由 Claude 代為建立。順序為 0-1、0-2 合併且 0-6 ruleset 完成之後，避免排程在無保護、未修補的 `master` 上執行。
 
 ### 7.1 Railway auto-deploy 查證方式

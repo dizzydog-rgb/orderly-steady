@@ -1,6 +1,6 @@
 # [2026-12-05] `/health` 加入資料庫連線檢查（總計畫 0-2）
 
-> 上層計畫：`docs/plans/2026-12-05-freeze-maintenance-master-plan.md` Phase 0-2
+> 上層計畫：`docs/plans/2026-12-05-freeze-maintenance-master-plan.md`（進行中） Phase 0-2
 
 ## 1. User Story
 作為維護者，我希望雙週排程呼叫 `/health` 時，能真實反映後端與資料庫是否可用，以便於資料庫故障（例如 Railway MySQL 停止、額度用盡）時，報告會亮紅燈，而不是誤報正常。
@@ -50,11 +50,14 @@
 - 無新增。
 
 ## 5. Tasks
-- [ ] 1. 修改 `server/app.ts` 的 `/health` handler
-- [ ] 2. 新增 `server/__tests__/routes/health.spec.ts`（成功、失敗兩種情境）
-- [ ] 3. `npm test`、`npm run build` 通過
-- [ ] 4. 更新 `docs/API.md`（`/health` 回應）與 `docs/CHANGELOG.md`
-- [ ] 5. 開 PR 到 `master`，使用者 review 後合併
+- [x] 1. 修改 `server/app.ts` 的 `/health` handler
+- [x] 2. 新增 `server/__tests__/routes/health.spec.ts`（成功、失敗兩種情境）
+- [x] 3. `npm test`、`npm run build` 通過
+- [x] 4. 更新 `docs/API.md`（`/health` 回應）與 `docs/CHANGELOG.md`
+- [x] 5. 開 PR 到 `master`，使用者 review 後合併（dizzydog-rgb/orderly-steady#7）
 
 ## 6. 驗收結果
-- （待完成後填寫）
+- `npm test` 128/128 通過（新增 2 項）、`tsc -p tsconfig.server.json` 與 `npm run build` 通過；PR 與合併後 master 的 CI `Test & Build` 皆 success。
+- 正式環境 `GET /health` 回 200 `{"status":"ok"}`（2026-12-05 由本 session 與雙週維護試跑各確認一次）。
+- 未執行：本機停止 MySQL 後以 curl 確認 503 的手動驗證（由單元測試覆蓋失敗情境）。
+- 文件同步：`docs/API.md`（新增 503 回應）、`docs/CHANGELOG.md` 0.9.8。

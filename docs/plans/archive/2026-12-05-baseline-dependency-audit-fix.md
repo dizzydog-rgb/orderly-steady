@@ -1,6 +1,6 @@
 # [2026-12-05] 基準相依套件漏洞修補（總計畫 0-1）
 
-> 上層計畫：`docs/plans/2026-12-05-freeze-maintenance-master-plan.md` Phase 0-1
+> 上層計畫：`docs/plans/2026-12-05-freeze-maintenance-master-plan.md`（進行中） Phase 0-1
 
 ## 1. User Story
 作為維護者，我希望在建立雙週維護排程之前，先把既有的相依套件漏洞修補到乾淨狀態，以便於排程第一次執行時只回報新出現的問題，而不是一整份累積的紅燈。
@@ -48,12 +48,16 @@
 - 無。`npm test` 以 mock 執行，不需要資料庫或 API 金鑰。
 
 ## 5. Tasks
-- [ ] 1. 從 `master` 建立分支 `claude/maintenance-baseline-20261205`
-- [ ] 2. `npm ci` → `npm audit fix` → 記錄修補後的 audit 數字
-- [ ] 3. `npx prisma generate` → `npm test` → `npm run build`，任一失敗則停止並回報
-- [ ] 4. commit `package-lock.json`，開 PR 到 `master`，內文附修補前後數字與風險點
-- [ ] 5. 使用者 review 後合併
-- [ ] 6. 更新 `docs/CHANGELOG.md`
+- [x] 1. 從 `master` 建立分支 `claude/maintenance-baseline-20261205`
+- [x] 2. `npm ci` → `npm audit fix` → 記錄修補後的 audit 數字（npm 10.9.9 觸發 arborist `edgesOut` bug，改用 npm 11；另以 `npm install` 提升 `vue`／`vitest`／`@vitest/coverage-v8` 下限並更新 `@vue/test-utils`）
+- [x] 3. `npx prisma generate` → `npm test` → `npm run build`，任一失敗則停止並回報
+- [x] 4. commit `package-lock.json`，開 PR 到 `master`，內文附修補前後數字與風險點（dizzydog-rgb/orderly-steady#6）
+- [x] 5. 使用者 review 後合併
+- [x] 6. 更新 `docs/CHANGELOG.md`
 
 ## 6. 驗收結果
-- （待完成後填寫：修補後 audit 數字、測試通過數量）
+- `npm audit`：29（critical 2／high 18／moderate 8／low 1）→ 10（high 5／moderate 5），critical 歸零；production 4（high，皆為 Prisma 6 `@prisma/config` 相依）。
+- 拒絕 `npm audit fix` 將 `prisma` 降至 6.12.0 的變更，維持與 `@prisma/client` 同為 6.19.3。
+- `npm test` 126/126 通過、`npm run build` 通過；PR 與合併後 master 的 CI `Test & Build` 皆 success。
+- 已於 2026-12-05 合併並經 Railway 自動部署；雙週維護試跑確認剩餘 10 個皆為已知殘留。
+- 文件同步：`docs/CHANGELOG.md` 0.9.7。
