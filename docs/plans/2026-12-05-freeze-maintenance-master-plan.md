@@ -174,18 +174,19 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 ## 5. Tasks
 
 ### Phase 0：一次性準備
-- [ ] 0-1. 基準修補：另立子計畫 → 確認 → `npm audit fix` → 測試／建置 → PR 合併（PR dizzydog-rgb/orderly-steady#6 已開，待合併；29 → 10，critical 歸零）
-- [ ] 0-2. `/health` DB 檢查：另立子計畫 → 確認 → 實作＋單元測試 → 更新 `docs/API.md` → PR 合併（PR dizzydog-rgb/orderly-steady#7 已開，待 #6 合併後合併）
+- [x] 0-1. 基準修補：PR dizzydog-rgb/orderly-steady#6 已合併（29 → 10，critical 歸零）
+- [x] 0-2. `/health` DB 檢查：PR dizzydog-rgb/orderly-steady#7 已合併；正式環境 `/health` 回 200 `{"status":"ok"}`
 - [ ] 0-3. Railway usage limit 與 alert（使用者）
 - [x] 0-4. 確認 Railway auto-deploy 設定：已開啟 auto-deploy 與 Wait for CI（使用者，2026-12-05）
 - [ ] 0-5. 關閉 Cloudflare 網域自動續約（使用者）
-- [ ] 0-6. `master` ruleset：Require PR、Require `Test & Build`、bypass 留空（使用者）
+- [x] 0-6. `master` ruleset（id 17347853）：Require PR、Require `Test & Build`（strict）、bypass 已清空，`current_user_can_bypass: never`
+- [x] 0-7. `.claude/settings.json` deny 縮小為 `git push *master*` 與 force push（PR dizzydog-rgb/orderly-steady#8 已合併）
 
 ### Phase 1～4：排程建立
-- [ ] 1. 建立 `os-maintenance` 環境並設定網路白名單
-- [ ] 2. 建立雙週維護任務（Name／Prompt／Repo／Env／Model，移除所有 Connectors）
-- [ ] 3. Trigger 改為 Custom `CRON_TZ=Asia/Taipei 17 9 1,15 * *`
-- [ ] 4. 建立一次性下線任務（2027-05-08 09:17 台北時間）
+- [x] 1. 建立個人環境 `orderly-steady`（`env_01B835y8BA3mcyedyuPcdxqG`），Limited 網路＋5 個允許主機；已驗證正式站、`/health`、RDAP（剩 185 天）可連線
+- [x] 2. 建立雙週維護任務 `trig_019FZvVGmWwaXr13ABYYsa4Q`（無 connector、push 通知；Model 為預設，待使用者於 UI 改為 Sonnet）
+- [x] 3. 排程 `CRON_TZ=Asia/Taipei 17 9 1,15 * *`，首次執行 2026-12-15 09:17（台北）
+- [x] 4. 建立一次性下線任務 `trig_01DRwg1KLmU2WwJYs2u3Vkv9`（2027-05-08 09:17 台北）
 
 ### Phase 5：驗證
 - [ ] 5-1. Run now 試跑，確認四項檢查與報告格式
