@@ -184,7 +184,8 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 
 ### Phase 1～4：排程建立
 - [x] 1. 建立個人環境 `orderly-steady`（`env_01B835y8BA3mcyedyuPcdxqG`），Limited 網路＋5 個允許主機；已驗證正式站、`/health`、RDAP（剩 185 天）可連線
-- [x] 2. 建立雙週維護任務 `trig_019FZvVGmWwaXr13ABYYsa4Q`（無 connector、push 通知；Model 為預設，待使用者於 UI 改為 Sonnet）
+- [x] 2. 建立雙週維護任務 `trig_019FZvVGmWwaXr13ABYYsa4Q`（無 connector、push 通知、Model Sonnet）
+- [x] 2-1. Prompt 修訂（2026-12-05，使用者同意）：新增「整體狀態判定」，僅已知殘留且模型未公告下架時為 🟢；已知殘留補註「不在請求路徑上」
 - [x] 3. 排程 `CRON_TZ=Asia/Taipei 17 9 1,15 * *`，首次執行 2026-12-15 09:17（台北）
 - [x] 4. 建立一次性下線任務 `trig_01DRwg1KLmU2WwJYs2u3Vkv9`（2027-05-08 09:17 台北）
 
