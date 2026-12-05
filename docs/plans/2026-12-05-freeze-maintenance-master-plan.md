@@ -176,9 +176,9 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 ### Phase 0：一次性準備
 - [x] 0-1. 基準修補：PR dizzydog-rgb/orderly-steady#6 已合併（29 → 10，critical 歸零）
 - [x] 0-2. `/health` DB 檢查：PR dizzydog-rgb/orderly-steady#7 已合併；正式環境 `/health` 回 200 `{"status":"ok"}`
-- [ ] 0-3. Railway usage limit 與 alert（使用者）
+- [x] 0-3. Railway usage limit：email alert $5、hard limit $15（Hobby Plan，使用者，2026-12-05）
 - [x] 0-4. 確認 Railway auto-deploy 設定：已開啟 auto-deploy 與 Wait for CI（使用者，2026-12-05）
-- [ ] 0-5. 關閉 Cloudflare 網域自動續約（使用者）
+- [x] 0-5. Cloudflare 網域自動續約已關閉，到期日 2027-06-08（使用者，2026-12-05）
 - [x] 0-6. `master` ruleset（id 17347853）：Require PR、Require `Test & Build`（strict）、bypass 已清空，`current_user_can_bypass: never`
 - [x] 0-7. `.claude/settings.json` deny 縮小為 `git push *master*` 與 force push（PR dizzydog-rgb/orderly-steady#8 已合併）
 
