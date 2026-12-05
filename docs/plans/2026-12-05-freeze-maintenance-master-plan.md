@@ -177,7 +177,7 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 - [ ] 0-1. 基準修補：另立子計畫 → 確認 → `npm audit fix` → 測試／建置 → PR 合併
 - [ ] 0-2. `/health` DB 檢查：另立子計畫 → 確認 → 實作＋單元測試 → 更新 `docs/API.md` → PR 合併
 - [ ] 0-3. Railway usage limit 與 alert（使用者）
-- [ ] 0-4. 確認 Railway auto-deploy 設定並記錄結果於本文件（使用者）
+- [x] 0-4. 確認 Railway auto-deploy 設定：已開啟 auto-deploy 與 Wait for CI（使用者，2026-12-05）
 - [ ] 0-5. 關閉 Cloudflare 網域自動續約（使用者）
 - [ ] 0-6. `master` ruleset：Require PR、Require `Test & Build`、bypass 留空（使用者）
 
@@ -204,7 +204,7 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 
 ## 7. 使用者決策紀錄（2026-12-05）
 1. 排程頻率：採 `CRON_TZ=Asia/Taipei 17 9 1,15 * *`。
-2. Railway auto-deploy：待使用者依 7.1 查證後記錄結果。
+2. Railway auto-deploy：已開啟，且已開啟 **Wait for CI**。合併到 `master` 且 CI `Test & Build` 通過後即自動部署（含 `prisma migrate deploy`），使用者接受「merge = 上線」。
 3. 0-1、0-2：由 Claude 執行，子計畫如下（待確認後實作）：
    - `docs/plans/2026-12-05-baseline-dependency-audit-fix.md`
    - `docs/plans/2026-12-05-health-db-check.md`
