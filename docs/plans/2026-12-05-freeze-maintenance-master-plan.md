@@ -174,8 +174,8 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 ## 5. Tasks
 
 ### Phase 0：一次性準備
-- [ ] 0-1. 基準修補：另立子計畫 → 確認 → `npm audit fix` → 測試／建置 → PR 合併
-- [ ] 0-2. `/health` DB 檢查：另立子計畫 → 確認 → 實作＋單元測試 → 更新 `docs/API.md` → PR 合併
+- [ ] 0-1. 基準修補：另立子計畫 → 確認 → `npm audit fix` → 測試／建置 → PR 合併（PR dizzydog-rgb/orderly-steady#6 已開，待合併；29 → 10，critical 歸零）
+- [ ] 0-2. `/health` DB 檢查：另立子計畫 → 確認 → 實作＋單元測試 → 更新 `docs/API.md` → PR 合併（PR dizzydog-rgb/orderly-steady#7 已開，待 #6 合併後合併）
 - [ ] 0-3. Railway usage limit 與 alert（使用者）
 - [x] 0-4. 確認 Railway auto-deploy 設定：已開啟 auto-deploy 與 Wait for CI（使用者，2026-12-05）
 - [ ] 0-5. 關閉 Cloudflare 網域自動續約（使用者）
