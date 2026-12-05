@@ -2,6 +2,15 @@
 
 所有對「Orderly & Steady」專案的重要變更都將記錄在此文件中。
 
+## [0.9.8] - 2026-12-05
+
+### Changed
+- **`GET /health` 加入資料庫連線檢查**（凍結維護 0-2）：以 `prisma.$queryRaw\`SELECT 1\`` 確認連線，成功回 200 `{ status: "ok" }`，失敗回 503 `{ status: "error" }`。回應不帶錯誤細節，原因只寫入 server log。
+  - 起因：原本固定回 `ok`，資料庫故障時無法由外部監控察覺。
+
+### Added
+- `server/__tests__/routes/health.spec.ts`：成功與失敗兩種情境。
+
 ## [0.9.7] - 2026-12-05
 
 ### Security
