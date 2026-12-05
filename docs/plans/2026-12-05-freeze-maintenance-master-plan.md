@@ -202,8 +202,18 @@ Orderly & Steady 網域將於 2027-06-08 到期。不要修改任何程式碼、
 - 預期用量：2026-12-15 至 2027-06-01 約 12 次雙週執行 ＋ 1 次下線任務。
 - 文件同步：0-2 完成後更新 `docs/API.md`（`/health` 回應）、`docs/CHANGELOG.md`；凍結維護狀態記入 `docs/FEATURES.md`。
 
-## 7. 待使用者確認事項
-1. 排程頻率採 `1,15`（13～17 天間隔）或每週一？
-2. 0-4 的 Railway auto-deploy 結果：開啟則「merge = 上線」，是否接受？
-3. 0-1、0-2 是否由 Claude 在本工作階段執行（各自先立子計畫）？
-4. Phase 1～4 由使用者在網頁手動建立，或由 Claude 透過排程工具代為建立？
+## 7. 使用者決策紀錄（2026-12-05）
+1. 排程頻率：採 `CRON_TZ=Asia/Taipei 17 9 1,15 * *`。
+2. Railway auto-deploy：待使用者依 7.1 查證後記錄結果。
+3. 0-1、0-2：由 Claude 執行，子計畫如下（待確認後實作）：
+   - `docs/plans/2026-12-05-baseline-dependency-audit-fix.md`
+   - `docs/plans/2026-12-05-health-db-check.md`
+4. Phase 1～4（環境、排程任務）：由 Claude 代為建立。順序為 0-1、0-2 合併且 0-6 ruleset 完成之後，避免排程在無保護、未修補的 `master` 上執行。
+
+### 7.1 Railway auto-deploy 查證方式
+1. Railway Dashboard → 專案 → 後端 Service → **Settings** → **Source**：
+   - 有顯示 GitHub repo 與連接的 branch（`master`）→ 推送到該 branch 會自動部署。
+   - 沒有連接 branch（或已 Disconnect）→ 不會自動部署。
+   - 若有 **Wait for CI** 選項並已開啟 → 等 GitHub Actions 通過才部署。
+2. 交叉確認：Service → **Deployments**，近期部署若顯示 commit 訊息與 GitHub 來源，代表由 push 觸發。
+3. 注意：`railway.json` 設有 `preDeployCommand: npx prisma migrate deploy`，每次部署都會先執行 migration。
