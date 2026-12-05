@@ -612,7 +612,7 @@ Authorization: Bearer <accessToken>
 
 ### GET /health
 
-確認伺服器是否正常運作。
+確認伺服器與資料庫連線是否正常運作。處理時會對資料庫執行 `SELECT 1`。
 
 **認證需求**：無
 
@@ -623,6 +623,16 @@ Authorization: Bearer <accessToken>
   "status": "ok"
 }
 ```
+
+**失敗回應** `503 Service Unavailable`（資料庫無法連線）
+
+```json
+{
+  "status": "error"
+}
+```
+
+回應不包含錯誤細節；原因記錄於伺服器 log（`[health] database check failed`）。
 
 ---
 
