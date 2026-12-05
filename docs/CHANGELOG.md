@@ -2,6 +2,18 @@
 
 所有對「Orderly & Steady」專案的重要變更都將記錄在此文件中。
 
+## [0.9.7] - 2026-12-05
+
+### Security
+- **基準相依套件漏洞修補**（凍結維護 0-1）：`npm audit` 由 29 個（critical 2／high 18／moderate 8／low 1）降至 10 個（high 5／moderate 5），critical 歸零。
+  - `npm audit fix` 更新間接相依（`cross-spawn`、`proxy-addr`、`body-parser`、`qs`、`ws`、`form-data`、`nanoid`、`postcss` 等）。
+  - 在原 semver 範圍內提升下限：`vue` ^3.5.47、`vitest` ^4.1.12、`@vitest/coverage-v8` ^4.1.12；`@vue/test-utils` 更新至 2.6.0（改用 `js-beautify` 2.x）。
+  - 全部為 patch／minor 升級，未使用 `--force`。
+- **已知殘留**：
+  - `prisma` 6.13 以後依賴的 `@prisma/config` 帶入 `effect`、`deepmerge-ts`（high 4 個，含於 production audit）。Prisma 6 內沒有修補版；`npm audit fix` 的「修補」是把 CLI 降到 6.12.0，會與 `@prisma/client` 6.19.3 版本錯配，因此不採用。影響範圍為 CLI 讀取設定檔，不處理使用者輸入。
+  - `happy-dom`（high，僅測試環境）需 major 升級到 21.x，依凍結維護規則不處理。
+  - `glob`／`minimatch`／`editorconfig`／`js-beautify`（moderate，僅測試環境，經 `@vue/test-utils`）等待上游更新。
+
 ## [0.9.6] - 2026-10-10
 
 ### Security
